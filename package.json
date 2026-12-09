@@ -1,0 +1,31 @@
+{
+  "name": "avert-your-eyes",
+  "version": "0.1.0",
+  "description": "Satirical client-side document redactor: AI<->SI (two static sites, one codebase)",
+  "scripts": {
+    "dev": "vite --mode ai --open /",
+    "dev:ai": "vite --mode ai",
+    "dev:si": "vite --mode si",
+    "build:ai": "vite build --mode ai",
+    "build:si": "vite build --mode si",
+    "build:home": "vite build --mode home",
+    "build": "npm run build:ai && npm run build:si && npm run build:home",
+    "preview:ai": "vite preview --mode ai --outDir dist/ai",
+    "preview:si": "vite preview --mode si --outDir dist/si",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "private": true,
+  "type": "module"
+}

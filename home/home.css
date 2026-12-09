@@ -1,0 +1,33 @@
+:root { --font-head: 'Instrument Serif', Georgia, serif; --font-body: 'Instrument Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { background: #05070f; }
+body { margin: 0; color: #e8fff0; font: 16px/1.5 var(--font-body); min-height: 100vh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#rain { position: fixed; inset: 0; z-index: 0; opacity: .32; }
+body::after { content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(5,7,15,.35) 0%, rgba(5,7,15,.92) 75%); }
+.stage { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); text-align: center; }
+
+.eagle { width: min(100%, 860px); margin: 0 auto; filter: drop-shadow(0 12px 40px rgba(0, 196, 58, .18)); }
+.eagle-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pill { cursor: pointer; outline: none; }
+.pill g { transition: filter .2s; }
+.pill:hover g, .pill:focus-visible g { filter: drop-shadow(0 0 5px currentColor) brightness(1.18); }
+.pill[href='si/'] { color: #ff4455; } /* red SI pill -> AI to SI */
+.pill[href='ai/'] { color: #4d8dff; } /* blue AI pill -> SI to AI */
+.pill:focus-visible rect { stroke: #fff; stroke-width: 2.4; }
+
+.quote { margin: 8px auto 20px; max-width: 30em; }
+.quote p { margin: 0; font: italic 400 clamp(24px, 4.6vw, 40px)/1.2 var(--font-head); color: #eafff0; text-shadow: 0 0 18px rgba(0, 255, 90, .35); }
+
+.choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 20px; }
+.choice { display: grid; gap: 2px; min-width: 220px; padding: 12px 20px; color: #fff; text-decoration: none; border: 2px solid; background: rgba(5, 7, 15, .75); }
+.choice strong { font-weight: 700; }
+.choice span { font-size: 13px; opacity: .8; letter-spacing: .06em; }
+.choice.red { border-color: #d3202f; }
+.choice.blue { border-color: #2563d9; }
+.choice.red:hover, .choice.red:focus-visible { background: #d3202f; }
+.choice.blue:hover, .choice.blue:focus-visible { background: #2563d9; }
+.choice:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.fine { margin: 0 auto; max-width: 40em; font-size: 12.5px; color: #9bb8a4; }
